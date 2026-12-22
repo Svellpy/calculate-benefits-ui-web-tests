@@ -5,20 +5,20 @@
 
 | Вкладка | № | Тест-кейс | Автотест |
 |---------|---|-----------|----------|
-| [Вклад](deposit.md) | 1 | Поле ввода суммы вклада | [tc1-amount-input](../../tests/deposit/e2e/tc1-amount-input.spec.ts) |
-| | 2 | Переключатель срока вклада | [tc2-term-switch](../../tests/deposit/e2e/tc2-term-switch.spec.ts) |
-| | 3 | Переключатели условий | [tc3-condition-toggles](../../tests/deposit/e2e/tc3-condition-toggles.spec.ts) |
-| | 4 | Прайс-секция «Наше предложение» | [tc4-price-section](../../tests/deposit/e2e/tc4-price-section.spec.ts), без открытия PDF |
-| | 5 | [негатив] Поле ввода суммы вклада | [tc5-negative-amount](../../tests/deposit/e2e/tc5-negative-amount.spec.ts) |
-| [Счёт](account.md) | 1 | Поле ввода суммы счёта | нет |
-| | 2 | Табы «Вид счёта», «Условия», «Траты в месяц», свитчер «Мой первый счёт» | нет |
-| | 3 | Прайс-секция «Наше предложение» | нет |
-| [Кредит](credit.md) | 1 | Форма расчёта кредита | нет |
-| | 2 | [негатив] Сумма кредита | нет |
-| [Ипотека](mortgage.md) | 1 | Форма расчёта ипотеки | нет |
-| | 2 | Всплывающее окно «График платежей» | нет |
-| | 3 | [негатив] Поле «Сумма» в окне «График платежей» | нет |
-| | 4 | [негатив] Ручной ввод невалидных значений в ползунки | нет |
+| [Вклад](deposit.md) | 1 | [Поле ввода суммы вклада](deposit.md#tc1) | [tc1-amount-input](../../tests/deposit/e2e/tc1-amount-input.spec.ts) |
+| | 2 | [Переключатель срока вклада](deposit.md#tc2) | [tc2-term-switch](../../tests/deposit/e2e/tc2-term-switch.spec.ts) |
+| | 3 | [Переключатели условий](deposit.md#tc3) | [tc3-condition-toggles](../../tests/deposit/e2e/tc3-condition-toggles.spec.ts) |
+| | 4 | [Прайс-секция «Наше предложение»](deposit.md#tc4) | [tc4-price-section](../../tests/deposit/e2e/tc4-price-section.spec.ts), без открытия PDF |
+| | 5 | [Негативный: Поле ввода суммы вклада](deposit.md#tc5) | [tc5-negative-amount](../../tests/deposit/e2e/tc5-negative-amount.spec.ts) |
+| [Счёт](account.md) | 1 | [Поле ввода суммы счёта](account.md#tc1) | нет |
+| | 2 | [Табы «Вид счёта», «Условия», «Траты в месяц», свитчер «Мой первый счёт»](account.md#tc2) | нет |
+| | 3 | [Прайс-секция «Наше предложение»](account.md#tc3) | нет |
+| [Кредит](credit.md) | 1 | [Форма расчёта кредита](credit.md#tc1) | нет |
+| | 2 | [Негативный: Сумма кредита](credit.md#tc2) | нет |
+| [Ипотека](mortgage.md) | 1 | [Форма расчёта ипотеки](mortgage.md#tc1) | нет |
+| | 2 | [Всплывающее окно «График платежей»](mortgage.md#tc2) | нет |
+| | 3 | [Негативный: Поле «Сумма» в окне «График платежей»](mortgage.md#tc3) | нет |
+| | 4 | [Негативный: Ручной ввод невалидных значений в ползунки](mortgage.md#tc4) | нет |
 
 Для вкладок «Счёт», «Кредит» и «Ипотека» автоматизировано только открытие вкладки.
 
