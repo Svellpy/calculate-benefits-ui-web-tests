@@ -1,13 +1,7 @@
 import { Page, Locator } from '@playwright/test';
 
 export class DepositForm {
-    private readonly root: Locator;
-
-    // Ограничиваем область поиска локаторов рамкой всего калькулятора, 
-    // чтобы не было пересечений с другими формами на странице
-    constructor(private readonly page: Page) {
-        this.root = page.locator('#calculator[data-widget-name="Block"]');
-    }
+    constructor(private readonly page: Page) { }
 
     // Поле ввода 'Сумма вклада'
     get amountInput(): Locator {

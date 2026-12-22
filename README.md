@@ -1,59 +1,133 @@
 # calculate-benefits-ui-web-tests
 
-# Тестовый фреймворк UI автотестов (форма "Рассчитайте выгоду")
+[English](#english) | [Русский](#русский)
 
-Тесты на данный момент пока что реализованы только на вкладку "Вклад" (deposit)
+## English
 
-# В `package.json` определены скрипты:
+UI tests and manual test documentation for the "Рассчитайте выгоду" ("Calculate your benefit") calculator on the [Alfa-Bank](https://alfabank.ru) home page.
+This was a test assignment for Alfa-Bank, completed in March 2026.
 
-| Сокращение | Скрипт | Описание |
-|------------|--------|----------|
-| `npm run install:all` | `npm install && npx playwright install` | Установка необходимых зависимостей |
-| `npm run test` | `npx playwright test` | Запуск тестов в idle |
-| `npm run test:ui` | `npx playwright test --ui` | Запуск тестов в UI режиме |
-| `npm run codegen` | `npx playwright codegen https://alfabank.ru` | Запуск Playwright хелп платформы для написания тестов |
-| `npm run report` | `npx playwright show-report` | Открыть HTML отчет о последнем прогоне тестов |
+**Stack:** TypeScript, Playwright, Page Object pattern, custom fixtures, GitHub Actions
 
-## Структура фреймворка
+### What is inside
+
+| Part | Contents |
+|------|----------|
+| [Manual test cases](docs/test-cases/README.md) (in Russian) | 14 test cases with screenshots for four tabs: deposit, account, loan, mortgage |
+| [Bug report](docs/bug-reports/mortgage-down-payment-slider.md) (in Russian) | a defect found in the mortgage calculator |
+| [UI tests](tests) | 57 tests, run in Chromium, Firefox and WebKit |
+
+The deposit tab is automated: smoke checks plus all 5 manual cases, except opening the PDF with detailed terms. For the other tabs only opening the tab is automated.
+
+### Project status
+
+The tests were written for the March 2026 version of the site and are kept as an example of my work. Many of them fail today:
+
+- the site has changed, for example the default deposit amount is now 1,000,000 ₽ instead of 300,000 ₽;
+- the site blocks frequent automated requests with a "Forbidden" page.
+
+This is how the run looked in March 2026, 53 of 54 tests passed:
+
+![Test run in Playwright UI mode, 53 of 54 passed](docs/images/test-run.png)
+
+### How to run
+
+```bash
+git clone https://github.com/Svellpy/calculate-benefits-ui-web-tests.git
+cd calculate-benefits-ui-web-tests
+npm run install:all
+npm test -- --project=chromium
+```
+
+| Command | What it does |
+|---------|--------------|
+| `npm test` | run all tests in three browsers |
+| `npm run test:ui` | run in Playwright UI mode |
+| `npm run report` | open the last HTML report |
+| `npm run typecheck` | check TypeScript types |
+| `npm run codegen` | record actions with Playwright codegen |
+
+On every push GitHub Actions only checks types and the test list. The UI tests are started there manually.
+
+### Project structure
 
 ```
-calculate-benefits-ui-web-tests/
-├── config/
-│   └── app.config.ts           # Конфигурация фреймворка
-│
-├── fixtures/
-│   └── index.ts                # Фикстуры Playwright для выноса инициализации в отдельный слой
-│
-├── components/
-│   ├── tabs.component.ts       # Компонент Табов (Page Object)
-│   └── deposit.component.ts    # Компонент "Вклад" (Page Object)
-│
-├── pages/
-│   ├── benefits.page.ts        # Страница "Рассчитайте выгоду" (Page Object)
-│   └── how-to-open.page.ts     # Страница "Как открыть вклад" (Page Object)
-│
+├── components/     # Page Objects for the tabs and each calculator form
+├── pages/          # Page Objects for whole pages
+├── fixtures/       # Playwright fixtures that create Page Objects for tests
+├── config/         # base URL and shared settings
+├── docs/           # manual test cases and bug report
 └── tests/
-    └── deposit/
-        ├── smoke/                              # Быстрая проверка доступности всех элементов
-        │   ├── smoke-tabs.spec.ts              # Проверка переключения табов
-        │   └── smoke-elements.spec.ts          # Проверка наличия всех элементов
-        │
-        └── e2e-tests/                          # Тесты написанные поверх ручных e2e
-            ├── tc1-amount-input.spec.ts        # Поле ввода суммы вклада
-            ├── tc2-term-switch.spec.ts         # Переключатель срока вклада
-            ├── tc3-condition-toggles.spec.ts   # Переключатели условий
-            ├── tc4-price-section.spec.ts       # Прайс-секция "Наше предложение"
-            └── tc5-negative-amount.spec.ts     # [Негатив] Поле ввода суммы вклада
+    ├── deposit/
+    │   ├── smoke/  # all elements are visible
+    │   └── e2e/    # tests based on the manual test cases
+    ├── account.spec.ts
+    ├── credit.spec.ts
+    └── mortgage.spec.ts
 ```
 
-Особенности:
-1. В компонентах `tabs.component.ts` и `deposit.component.ts` определены `root` элементы для ускорения тестов, и упрощения написания локаторов, чтобы плейрайт искал только внутри этой части большой html страницы
-2. В соответствующих пакетах можно найти реализацию объекты страниц (Page Object),
-реализовано с помощью фикстур `fixtures/index.ts`, чтобы инициализировать объекты страниц не в тестовом классе
+---
 
-<img width="1522" height="905" alt="image" src="https://github.com/user-attachments/assets/6dfe89cf-a0c4-48f0-953a-8f62d6ecd009" />
+## Русский
 
-<img width="1519" height="858" alt="image" src="https://github.com/user-attachments/assets/19e40bd6-82e3-4e39-b436-12b6710437e7" />
+UI-тесты и ручная тестовая документация для калькулятора «Рассчитайте выгоду» на главной странице [Альфа-Банка](https://alfabank.ru).
+Это тестовое задание для Альфа-Банка, выполненное в марте 2026 года.
 
+**Стек:** TypeScript, Playwright, паттерн Page Object, собственные фикстуры, GitHub Actions
 
-Тест-кейсы тут: https://docs.google.com/document/d/1dUhXEdTTYl7uNhGR0oOw3Pf9oZuCsF94_yl4u2h_TeQ/edit?usp=sharing
+### Что внутри
+
+| Часть | Содержание |
+|-------|------------|
+| [Ручные тест-кейсы](docs/test-cases/README.md) | 14 тест-кейсов со скриншотами для четырёх вкладок: вклад, счёт, кредит, ипотека |
+| [Баг-репорт](docs/bug-reports/mortgage-down-payment-slider.md) | дефект, найденный в калькуляторе ипотеки |
+| [UI-тесты](tests) | 57 тестов, запускаются в Chromium, Firefox и WebKit |
+
+Автоматизирована вкладка «Вклад»: smoke-проверки и все 5 ручных тест-кейсов, кроме открытия PDF с подробными условиями. Для остальных вкладок автоматизировано только открытие вкладки.
+
+### Состояние проекта
+
+Тесты написаны под версию сайта на март 2026 года и сохранены как пример работы. Сейчас многие из них падают:
+
+- сайт изменился: например, сумма вклада по умолчанию теперь 1 000 000 ₽ вместо 300 000 ₽;
+- сайт блокирует частые автоматические запросы страницей «Forbidden».
+
+Так выглядел прогон в марте 2026 года, прошли 53 теста из 54:
+
+![Прогон тестов в UI-режиме Playwright, прошли 53 из 54](docs/images/test-run.png)
+
+### Как запустить
+
+```bash
+git clone https://github.com/Svellpy/calculate-benefits-ui-web-tests.git
+cd calculate-benefits-ui-web-tests
+npm run install:all
+npm test -- --project=chromium
+```
+
+| Команда | Что делает |
+|---------|------------|
+| `npm test` | запускает все тесты в трёх браузерах |
+| `npm run test:ui` | запускает тесты в UI-режиме Playwright |
+| `npm run report` | открывает последний HTML-отчёт |
+| `npm run typecheck` | проверяет типы TypeScript |
+| `npm run codegen` | записывает действия через Playwright codegen |
+
+При каждом push GitHub Actions проверяет только типы и список тестов. Сами UI-тесты запускаются там вручную.
+
+### Структура проекта
+
+```
+├── components/     # Page Object для табов и форм калькулятора
+├── pages/          # Page Object для страниц целиком
+├── fixtures/       # фикстуры Playwright, которые создают Page Object для тестов
+├── config/         # базовый URL и общие настройки
+├── docs/           # ручные тест-кейсы и баг-репорт
+└── tests/
+    ├── deposit/
+    │   ├── smoke/  # все элементы видны
+    │   └── e2e/    # тесты по ручным тест-кейсам
+    ├── account.spec.ts
+    ├── credit.spec.ts
+    └── mortgage.spec.ts
+```

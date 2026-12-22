@@ -1,13 +1,7 @@
 import { Page, Locator } from '@playwright/test';
 
 export class TabsComponent {
-    private readonly root: Locator;
-
-    // Ограничиваем область поиска локаторов рамкой всего калькулятора, 
-    // чтобы не было пересечений с другими формами на странице
-    constructor(private readonly page: Page) {
-        this.root = page.locator('[data-test-id="calculator-layout"]');
-    }
+    constructor(private readonly page: Page) { }
 
     get depositTab(): Locator {
         return this.page.locator('[data-test-id="TabsHeader-deposit"]');
